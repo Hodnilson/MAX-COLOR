@@ -1,0 +1,389 @@
+/* ── Hero ──────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  padding-top: 160px;
+  padding-bottom: var(--space-12);
+  background: var(--color-base);
+  overflow: hidden;
+}
+
+.heroSpotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 50% 55% at 80% 30%,
+    rgba(0, 123, 255, 0.1) 0%,
+    rgba(0, 123, 255, 0.02) 50%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.headerInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-xl);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--color-on-surface);
+}
+
+.accent {
+  color: var(--color-primary);
+}
+
+.subtitle {
+  color: var(--color-on-surface-muted);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  max-width: 520px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+  max-width: 460px;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-headline-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-headline);
+  letter-spacing: var(--ls-headline);
+  color: var(--color-on-surface);
+}
+
+/* ── Counters ─────────────────────────────────────────────── */
+
+.countersSection {
+  padding-block: var(--space-12);
+  background: var(--color-surface-container-low);
+}
+
+.countersGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.counterCard {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8);
+}
+
+.counterIcon {
+  color: var(--color-primary);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 123, 255, 0.1);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-2);
+}
+
+.counterValue {
+  font-family: var(--font-display);
+  font-size: var(--fs-headline-lg);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-on-surface);
+  letter-spacing: var(--ls-headline);
+}
+
+.counterLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-on-surface-muted);
+}
+
+/* ── Timeline ─────────────────────────────────────────────── */
+
+.timelineSection {
+  padding-block: var(--section-gap);
+  background: var(--color-surface);
+}
+
+.timeline {
+  position: relative;
+  padding-left: var(--space-8);
+  border-left: 2px solid var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.timelineItem {
+  position: relative;
+}
+
+.timelineDot {
+  position: absolute;
+  left: calc(var(--space-8) * -1 - 7px);
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 2px solid var(--color-surface);
+}
+
+.timelineContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.timelineYear {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.timelineTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-headline-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-subheading);
+  color: var(--color-on-surface);
+}
+
+.timelineDesc {
+  color: var(--color-on-surface-muted);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body);
+  max-width: 520px;
+}
+
+/* ── Team ─────────────────────────────────────────────────── */
+
+.teamSection {
+  padding-block: var(--section-gap);
+  background: var(--color-surface-container-low);
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.teamCard {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  transition: border-color var(--transition-base);
+}
+
+.teamCard:hover {
+  border-color: rgba(0, 123, 255, 0.35);
+}
+
+.teamAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(0, 123, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+}
+
+.teamName {
+  font-family: var(--font-display);
+  font-size: var(--fs-body-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-on-surface);
+}
+
+.teamRole {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.teamSpec {
+  color: var(--color-on-surface-muted);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body);
+}
+
+/* ── Certifications ───────────────────────────────────────── */
+
+.certSection {
+  padding-block: var(--section-gap);
+  background: var(--color-surface);
+}
+
+.certGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.certCard {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  transition:
+    border-color var(--transition-base),
+    background var(--transition-base);
+}
+
+.certCard:hover {
+  border-color: rgba(0, 123, 255, 0.3);
+  background: var(--color-surface-high);
+}
+
+.certIcon {
+  color: var(--color-outline);
+  transition: color var(--transition-base);
+  flex-shrink: 0;
+}
+
+.certCard:hover .certIcon {
+  color: var(--color-primary);
+}
+
+.certName {
+  font-family: var(--font-display);
+  font-size: var(--fs-body-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-on-surface);
+}
+
+/* ── Testimonials ─────────────────────────────────────────── */
+
+.testSection {
+  padding-block: var(--section-gap);
+  background: var(--color-surface-container-low);
+}
+
+.testGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.testCard {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  transition: border-color var(--transition-base);
+}
+
+.testCard:hover {
+  border-color: rgba(0, 123, 255, 0.3);
+}
+
+.testQuote {
+  color: var(--color-on-surface);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  font-style: italic;
+}
+
+.testFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.testAuthor {
+  font-family: var(--font-display);
+  font-size: var(--fs-body-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-on-surface);
+}
+
+.testCar {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .hero {
+    padding-top: 120px;
+  }
+  .title {
+    font-size: var(--fs-headline-lg);
+  }
+  .countersGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .teamGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .certGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .testGrid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: var(--fs-headline-lg-mobile);
+  }
+  .countersGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+  .counterCard {
+    padding: var(--space-6);
+  }
+  .teamGrid {
+    grid-template-columns: 1fr;
+  }
+  .certGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,333 @@
+/* ── Hero ──────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  padding-top: 160px;
+  padding-bottom: var(--space-12);
+  background: var(--color-base);
+  overflow: hidden;
+}
+
+.heroSpotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 45% 50% at 50% 35%,
+    rgba(0, 123, 255, 0.1) 0%,
+    rgba(0, 123, 255, 0.02) 50%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.headerInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-xl);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--color-on-surface);
+}
+
+.accent {
+  color: var(--color-primary);
+}
+
+.subtitle {
+  color: var(--color-on-surface-muted);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  max-width: 480px;
+}
+
+/* ── Contact Section ──────────────────────────────────────── */
+
+.contactSection {
+  padding-block: var(--section-gap);
+  background: var(--color-surface);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+/* ── Form Column ──────────────────────────────────────────── */
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.formTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-headline-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-subheading);
+  color: var(--color-on-surface);
+}
+
+/* ── Info Column ──────────────────────────────────────────── */
+
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.infoBlock {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.infoTitle {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-outline);
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+.infoItem:hover {
+  color: var(--color-primary);
+}
+
+.infoIcon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 123, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.infoLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-on-surface-muted);
+  margin-bottom: 2px;
+}
+
+.infoValue {
+  display: block;
+  font-size: var(--fs-body-md);
+  color: var(--color-on-surface);
+}
+
+/* ── Business Hours ───────────────────────────────────────── */
+
+.hoursHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.statusOpen,
+.statusClosed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+.statusOpen {
+  color: #4ade80;
+}
+.statusClosed {
+  color: #f87171;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+
+.statusOpen .statusDot {
+  background: #4ade80;
+}
+.statusClosed .statusDot {
+  background: #f87171;
+}
+
+.hoursList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.hoursRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.hoursDay {
+  font-size: var(--fs-body-md);
+  color: var(--color-on-surface);
+}
+
+.hoursTime {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  color: var(--color-on-surface-muted);
+}
+
+/* ── WhatsApp Block ───────────────────────────────────────── */
+
+.whatsappBlock {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(37, 211, 102, 0.25);
+  padding: var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.whatsappIcon {
+  color: #25d366;
+  flex-shrink: 0;
+}
+
+.whatsappLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-body-md);
+  font-weight: var(--fw-semibold);
+  color: var(--color-on-surface);
+  display: block;
+}
+
+.whatsappDesc {
+  color: var(--color-on-surface-muted);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body);
+}
+
+.whatsappCta {
+  margin-left: auto;
+  text-decoration: none;
+}
+
+/* ── Map Block ────────────────────────────────────────────── */
+
+.mapBlock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface-container);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.mapIcon {
+  color: var(--color-outline);
+  flex-shrink: 0;
+}
+
+.mapText {
+  font-size: var(--fs-body-md);
+  color: var(--color-on-surface-muted);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .hero {
+    padding-top: 120px;
+  }
+  .title {
+    font-size: var(--fs-headline-lg);
+  }
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: var(--fs-headline-lg-mobile);
+  }
+
+  .contactSection {
+    padding-bottom: 80px;
+  }
+
+  .whatsappBlock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    flex-direction: row;
+    align-items: center;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .whatsappCta {
+    margin-left: auto;
+  }
+}

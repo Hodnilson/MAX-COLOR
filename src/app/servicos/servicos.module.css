@@ -1,0 +1,315 @@
+/* ── Hero ──────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  padding-top: 160px;
+  padding-bottom: var(--space-12);
+  background: var(--color-base);
+  overflow: hidden;
+}
+
+.heroSpotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 55% 45% at 30% 50%,
+    rgba(0, 123, 255, 0.1) 0%,
+    rgba(0, 123, 255, 0.02) 50%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.headerInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-xl);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--color-on-surface);
+}
+
+.accent {
+  color: var(--color-primary);
+}
+
+.subtitle {
+  color: var(--color-on-surface-muted);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  max-width: 540px;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-headline-lg);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-headline);
+  letter-spacing: var(--ls-headline);
+  color: var(--color-on-surface);
+}
+
+/* ── Service Cards Section ────────────────────────────────── */
+
+.cardsSection {
+  padding-block: var(--section-gap);
+  background: var(--color-surface);
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.serviceCard {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-outline-variant);
+  overflow: hidden;
+  transition: border-color var(--transition-base);
+}
+
+.serviceCard:hover {
+  border-color: rgba(0, 123, 255, 0.35);
+}
+
+.serviceCardImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+}
+
+.serviceCardGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--color-surface-container) 0%, transparent 60%);
+}
+
+.serviceCardBody {
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.serviceCardIcon {
+  color: var(--color-primary);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 123, 255, 0.1);
+  border-radius: var(--radius-md);
+}
+
+.serviceCardTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-headline-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-subheading);
+  color: var(--color-on-surface);
+}
+
+.serviceCardDesc {
+  color: var(--color-on-surface-muted);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body);
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+}
+
+.featureItem {
+  color: var(--color-on-surface);
+  font-size: var(--fs-body-md);
+  padding-left: var(--space-4);
+  position: relative;
+}
+
+.featureItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.serviceCardActions {
+  padding-top: var(--space-4);
+}
+
+/* ── Packages Section ──────────────────────────────────────── */
+
+.packagesSection {
+  padding-block: var(--section-gap);
+  background: var(--color-surface-container-low);
+}
+
+.pkgHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+  text-align: center;
+  align-items: center;
+}
+
+.pkgGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.pkgCard {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  position: relative;
+  transition: border-color var(--transition-base);
+}
+
+.pkgCard:hover {
+  border-color: rgba(0, 123, 255, 0.3);
+}
+
+.pkgHighlighted {
+  border-color: var(--color-primary);
+  background: var(--color-surface-high);
+}
+
+.pkgBadge {
+  position: absolute;
+  top: calc(var(--space-4) * -1);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  background: var(--color-primary);
+  color: var(--color-base);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.pkgName {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.pkgPrice {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.pkgPrice strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-headline-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-on-surface);
+}
+
+.pkgPrice span {
+  color: var(--color-on-surface-muted);
+  font-size: var(--fs-body-md);
+}
+
+.pkgFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex-grow: 1;
+}
+
+.pkgFeature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-on-surface);
+  font-size: var(--fs-body-md);
+}
+
+.pkgCheck {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.pkgCta {
+  text-decoration: none;
+}
+
+/* ── FAQ Section ──────────────────────────────────────────── */
+
+.faqSection {
+  padding-block: var(--section-gap);
+  background: var(--color-surface);
+}
+
+.faqHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+  max-width: 460px;
+}
+
+.faqContent {
+  max-width: 720px;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .hero {
+    padding-top: 120px;
+  }
+  .title {
+    font-size: var(--fs-headline-lg);
+  }
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+  .pkgGrid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: var(--fs-headline-lg-mobile);
+  }
+  .serviceCardBody {
+    padding: var(--space-6);
+  }
+}

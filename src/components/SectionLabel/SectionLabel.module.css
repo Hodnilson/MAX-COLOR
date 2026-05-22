@@ -1,0 +1,10 @@
+.label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-caps);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--color-primary);
+  line-height: var(--lh-caps);
+}
