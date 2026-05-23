@@ -6,12 +6,14 @@ import {
   motion,
   useInView,
   useMotionValue,
+  useScroll,
   useSpring,
   useTransform,
   useMotionTemplate,
 } from 'framer-motion';
 import { Award, BadgeCheck, Car, ChevronRight, Shield } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
+import { AnimatedCounter } from '@/components/AnimatedCounter/AnimatedCounter';
 import { SectionLabel } from '@/components/SectionLabel/SectionLabel';
 import styles from './home.module.css';
 
@@ -102,6 +104,15 @@ const portfolioPreviews = [
 
 // ── Page ───────────────────────────────────────────────────────────
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroImageOpacity = useTransform(heroScroll, [0, 0.65], [1, 0]);
+  const heroImageY = useTransform(heroScroll, [0, 1], ['0%', '25%']);
+  const heroImageScale = useTransform(heroScroll, [0, 1], [1, 1.15]);
+
   const mouseX = useMotionValue(0.22);
   const mouseY = useMotionValue(0.54);
   const springX = useSpring(mouseX, { stiffness: 60, damping: 20 });
@@ -120,6 +131,7 @@ export default function Home() {
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
       <section
+        ref={heroRef}
         className={styles.hero}
         aria-label="Seção principal"
         onMouseMove={(e) => {
@@ -128,6 +140,22 @@ export default function Home() {
           mouseY.set((e.clientY - rect.top) / rect.height);
         }}
       >
+        <motion.div
+          className={styles.heroImageWrapper}
+          style={{ opacity: heroImageOpacity, y: heroImageY }}
+          aria-hidden="true"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <motion.img
+            src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1600&q=80"
+            alt=""
+            className={styles.heroImage}
+            loading="eager"
+            style={{ scale: heroImageScale }}
+          />
+        </motion.div>
+        <div className={styles.heroGradientOverlay} aria-hidden="true" />
+
         <motion.div
           className={styles.heroSpotlight}
           style={{ background: spotBg }}
@@ -210,7 +238,7 @@ export default function Home() {
                 <div className={styles.difIcon} aria-hidden="true">
                   <Icon size={22} />
                 </div>
-                <strong className={styles.difStat}>{stat}</strong>
+                <AnimatedCounter value={stat} inView={difsInView} className={styles.difStat} />
                 <p className={styles.difLabel}>{label}</p>
                 <p className={styles.difDesc}>{desc}</p>
               </motion.article>

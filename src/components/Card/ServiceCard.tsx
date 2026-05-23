@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 import { Button } from '../Button/Button';
 import { Tag } from '../Tag/Tag';
 import styles from './ServiceCard.module.css';
@@ -25,7 +26,10 @@ export function ServiceCard({
   onLearnMore,
 }: ServiceCardProps) {
   return (
-    <article className={styles.card}>
+    <motion.article
+      className={styles.card}
+      whileHover={{ y: -6, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } }}
+    >
       <div className={styles.imageWrap}>
         <Image
           src={image}
@@ -53,6 +57,6 @@ export function ServiceCard({
           )}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

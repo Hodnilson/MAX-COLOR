@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
-import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { AnimatedCounter } from '@/components/AnimatedCounter/AnimatedCounter';
 import { Award, Car, Clock, Star, Users } from 'lucide-react';
 import { SectionLabel } from '@/components/SectionLabel/SectionLabel';
 import styles from './sobre.module.css';
@@ -101,23 +102,6 @@ const counters = [
   { Icon: Star, value: '4.9', label: 'Avaliação Google' },
 ];
 
-// ── Counter ──────────────────────────────────────────────────────
-function CounterValue({ raw, inView }: { raw: string; inView: boolean }) {
-  const suffix = raw.replace(/[\d.]/g, '');
-  const target = parseFloat(raw);
-  const isFloat = raw.includes('.');
-  const mv = useMotionValue(0);
-  const spring = useSpring(mv, { stiffness: 50, damping: 14 });
-  const display = useTransform(
-    spring,
-    (v) => (isFloat ? v.toFixed(1) : Math.round(v).toString()) + suffix
-  );
-  useEffect(() => {
-    if (inView) mv.set(target);
-  }, [inView, target, mv]);
-  return <motion.strong className={styles.counterValue}>{display}</motion.strong>;
-}
-
 // ── Page ─────────────────────────────────────────────────────────
 export default function SobrePage() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -178,7 +162,7 @@ export default function SobrePage() {
                 <div className={styles.counterIcon} aria-hidden="true">
                   <Icon size={22} />
                 </div>
-                <CounterValue raw={value} inView={heroInView} />
+                <AnimatedCounter value={value} inView={heroInView} className={styles.counterValue} />
                 <span className={styles.counterLabel}>{label}</span>
               </motion.div>
             ))}

@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 import styles from './PortfolioCard.module.css';
 
 interface PortfolioCardProps {
@@ -13,7 +14,13 @@ interface PortfolioCardProps {
 
 export function PortfolioCard({ image, imageAlt, title, category, onClick }: PortfolioCardProps) {
   return (
-    <button className={styles.card} onClick={onClick} aria-label={`Ver ${title}`}>
+    <motion.button
+      className={styles.card}
+      onClick={onClick}
+      aria-label={`Ver ${title}`}
+      whileHover={{ scale: 1.02, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } }}
+      whileTap={{ scale: 0.99 }}
+    >
       <div className={styles.imageWrap}>
         <Image
           src={image}
@@ -28,6 +35,6 @@ export function PortfolioCard({ image, imageAlt, title, category, onClick }: Por
           <span className={styles.title}>{title}</span>
         </div>
       </div>
-    </button>
+    </motion.button>
   );
 }

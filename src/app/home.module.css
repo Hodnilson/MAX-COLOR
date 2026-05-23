@@ -3,15 +3,42 @@
 .hero {
   position: relative;
   min-height: 100vh;
-  background: var(--color-base);
+  background: transparent;
   display: flex;
   align-items: center;
   overflow: hidden;
 }
 
+.heroImageWrapper {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 65%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% center;
+}
+
+.heroGradientOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.88) 28%, rgba(0, 0, 0, 0.45) 58%, transparent 82%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 32%);
+}
+
 .heroSpotlight {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: radial-gradient(
     ellipse 72% 58% at 22% 54%,
     rgba(0, 123, 255, 0.13) 0%,
@@ -25,7 +52,7 @@
   padding-top: 148px;
   padding-bottom: 96px;
   position: relative;
-  z-index: 1;
+  z-index: 3;
 }
 
 .heroInner {
@@ -90,6 +117,7 @@
   bottom: var(--space-8);
   left: 50%;
   transform: translateX(-50%);
+  z-index: 3;
 }
 
 .heroScrollLine {
@@ -119,7 +147,9 @@
 
 .difs {
   padding-block: var(--section-gap);
-  background: var(--color-surface);
+  background: rgba(19, 19, 19, 0.8);
+  position: relative;
+  z-index: 1;
 }
 
 .difsHeader {
@@ -137,21 +167,32 @@
 }
 
 .difCard {
-  background: var(--color-surface-container);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-outline-variant);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: var(--space-8);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition:
     border-color var(--transition-base),
-    background var(--transition-base);
+    background var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .difCard:hover {
-  border-color: rgba(0, 123, 255, 0.38);
-  background: var(--color-surface-high);
+  border-color: rgba(0, 123, 255, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 12px 48px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 123, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 80px rgba(0, 123, 255, 0.06);
 }
 
 .difIcon {
@@ -197,7 +238,9 @@
 
 .portfolio {
   padding-block: var(--section-gap);
-  background: var(--color-surface-container-low);
+  background: rgba(14, 14, 14, 0.76);
+  position: relative;
+  z-index: 1;
 }
 
 .portfolioHeader {
@@ -243,12 +286,18 @@
 .portfolioCard {
   overflow: hidden;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-outline-variant);
-  transition: border-color var(--transition-base);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
 .portfolioCard:hover {
   border-color: rgba(0, 123, 255, 0.45);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 123, 255, 0.1);
 }
 
 .portfolioCardLink {
@@ -386,6 +435,11 @@
 }
 
 @media (max-width: 640px) {
+  .heroImageWrapper {
+    width: 100%;
+    opacity: 0.35;
+  }
+
   .heroHeadline {
     font-size: var(--fs-headline-lg-mobile);
   }

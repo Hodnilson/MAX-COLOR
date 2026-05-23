@@ -61,6 +61,11 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${manrope.variable} ${jetbrainsMono.variable}`}>
       <body>
+        <div className="orbsLayer" aria-hidden="true">
+          <div className="orb orb1" />
+          <div className="orb orb2" />
+          <div className="orb orb3" />
+        </div>
         <ToastProvider>
           <GlassNavbar />
           {children}
